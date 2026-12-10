@@ -16,6 +16,7 @@ if [ "$HOST_OS" == "Darwin" ]; then
 	rm -rf ./$WEBRTC_RB 2> /dev/null
 	mkdir -p ./$WEBRTC_RB/include
 	echo WEBRTC_RELEASE=$WEBRTC_RELEASE > ./$WEBRTC_RB/version.txt
+	echo WEBRTC_BRANCH=$WEBRTC_BRANCH >> ./$WEBRTC_RB/version.txt
 	echo WEBRTC_COMMIT=$WEBRTC_COMMIT >> ./$WEBRTC_RB/version.txt
 	echo "Working on .h files"
 	find webrtc_checkout/src -type f -iname "*.h" -exec scripts/cpheader.sh {} ./$WEBRTC_RB \;

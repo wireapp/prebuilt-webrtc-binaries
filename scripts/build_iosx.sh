@@ -22,9 +22,8 @@ else
 fi
 
 pushd src > /dev/null
-if [ "$WEBRTC_COMMIT" != "" ]; then
-	git checkout $WEBRTC_COMMIT
-fi
+git fetch origin "+refs/$WEBRTC_BRANCH:refs/remotes/$WEBRTC_BRANCH"
+git checkout $WEBRTC_COMMIT
 gclient sync
 
 #for PATCH in ../../patch/*.patch; do 

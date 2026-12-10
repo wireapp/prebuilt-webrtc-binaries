@@ -23,6 +23,7 @@ fi
 
 pushd src > /dev/null
 
+git fetch origin "+refs/$WEBRTC_BRANCH:refs/remotes/$WEBRTC_BRANCH"
 git checkout $WEBRTC_COMMIT
 
 yes | gclient sync
