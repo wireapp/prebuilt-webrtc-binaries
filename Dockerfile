@@ -101,6 +101,9 @@ RUN apt update && apt install -y \
         binutils-arm-linux-gnueabihf \
         binutils-aarch64-linux-gnu \
         apache2-bin \
+        file \
+        python3-requests \
+        xz-utils \
 && rm -rf /var/lib/apt/lists/*
 
 COPY . /build/webrtc
