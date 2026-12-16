@@ -78,8 +78,8 @@ for T in $TARGETS; do
 	android-arm64)  ARGS="target_os=\"android\" target_cpu=\"arm64\" $ANDROID_ARGS" ;;
 	*) echo "unknown target: $T"; exit 1 ;;
 	esac
-	gn gen out/$T -args="$ARGS"
-	ninja -C out/$T
+	gn gen out/$T -args="$ARGS" || exit 1
+	ninja -C out/$T || exit 1
 done
 
 popd > /dev/null

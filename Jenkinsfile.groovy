@@ -18,7 +18,7 @@ pipeline {
 
                         // build
                         sh 'docker build . -t prebuilt-webrtc'
-                        sh 'docker run --volume=$WORKSPACE:/out -t --name=prebuilt-webrtc$BUILD_NUMBER -e "BUILD_NUMBER=$BUILD_NUMBER" prebuilt-webrtc /bin/bash -c "scripts/build_linux.sh; scripts/package.sh; cp *.zip /out"'
+                        sh 'docker run --volume=$WORKSPACE:/out -t --name=prebuilt-webrtc$BUILD_NUMBER -e "BUILD_NUMBER=$BUILD_NUMBER" prebuilt-webrtc /bin/bash -c "scripts/build_linux.sh && scripts/package.sh && cp *.zip /out"'
                         archiveArtifacts artifacts: 'webrtc*.zip', followSymlinks: false
                     }
                 }
