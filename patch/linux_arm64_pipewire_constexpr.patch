@@ -1,0 +1,11 @@
+--- a/modules/portal/pipewire_utils.cc	2026-12-16 23:55:20
++++ b/modules/portal/pipewire_utils.cc	2026-12-16 23:55:20
+@@ -34,7 +34,7 @@
+ 
+ namespace webrtc {
+ 
+-constexpr PipeWireVersion kReentrantDeinitMinVersion = {.major = 0,
++const PipeWireVersion kReentrantDeinitMinVersion = {.major = 0,
+                                                         .minor = 3,
+                                                         .micro = 49};
+ 
