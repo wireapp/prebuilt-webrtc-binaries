@@ -1,5 +1,24 @@
---- a/modules/portal/pipewire_utils.cc	2026-12-16 23:55:20
-+++ b/modules/portal/pipewire_utils.cc	2026-12-16 23:55:20
+diff --git a/modules/desktop_capture/linux/wayland/shared_screencast_stream.cc b/modules/desktop_capture/linux/wayland/shared_screencast_stream.cc
+index 3c4f66514a..a58264de2c 100644
+--- a/modules/desktop_capture/linux/wayland/shared_screencast_stream.cc
++++ b/modules/desktop_capture/linux/wayland/shared_screencast_stream.cc
+@@ -75,10 +75,10 @@ constexpr int CursorMetaSize(int w, int h) {
+           w * h * kBytesPerPixel);
+ }
+ 
+-constexpr PipeWireVersion kDmaBufModifierMinVersion = {.major = 0,
++const PipeWireVersion kDmaBufModifierMinVersion = {.major = 0,
+                                                        .minor = 3,
+                                                        .micro = 33};
+-constexpr PipeWireVersion kDropSingleModifierMinVersion = {.major = 0,
++const PipeWireVersion kDropSingleModifierMinVersion = {.major = 0,
+                                                            .minor = 3,
+                                                            .micro = 40};
+ 
+diff --git a/modules/portal/pipewire_utils.cc b/modules/portal/pipewire_utils.cc
+index e3a87ae6e5..7a69ef4b76 100644
+--- a/modules/portal/pipewire_utils.cc
++++ b/modules/portal/pipewire_utils.cc
 @@ -34,7 +34,7 @@
  
  namespace webrtc {
